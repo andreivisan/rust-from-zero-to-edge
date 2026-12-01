@@ -1,4 +1,5 @@
 pub mod algorithms;
+pub mod aoc2026;
 pub mod data_structures;
 pub mod exercises;
 
