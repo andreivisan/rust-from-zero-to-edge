@@ -11,12 +11,12 @@ fn color_to_index(ch: char) -> usize {
 }
 
 pub fn calculate_distance(contents: &str) -> usize {
-    let mut d: usize = 0;
-    let mut curr: usize = 0;
+    let mut d = 0;
+    let mut curr = 0;
     for ch in contents.trim().chars() {
         let fetched = color_to_index(ch);
-        if fetched > curr { d += fetched - curr; }
-        else { d += (6 + fetched) - curr; }
+        d += if fetched > curr { fetched - curr }
+        else { (6 + fetched) - curr };
         curr = fetched;
     }
     d
