@@ -44,3 +44,7 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Advent of Code puzzle inputs
+**/aoc2026/**/*.txt
+

@@ -24,34 +24,21 @@ pub fn calculate_distance(contents: &str) -> usize {
 }
 
 pub fn optimise_max_distance(contents: &str) -> usize {
-    let mut wraps = 0;
-    let n = contents.trim().len();
-    if n == 0 { return 0; }
-
-    if all_rs(contents) { wraps = n; }
-    else { wraps = n - 1; }
-    let last_index = min_non_zero(contents);
-    wraps * 6 + last_index
+    let trimmed = contents.trim();
+    if trimmed.is_empty() { return 0; }
+    let last_index = min_non_zero(trimmed);
+    (trimmed.len() - 1) * 6 + last_index
 }
 
-fn all_rs(contents: &str) -> bool {
-    for byt in contents.trim().bytes() {
-        let next = COLOR_LUT[byt as usize];
-        assert_ne!(next, INVALID, "Unexpected byte: {:?}", byt as char);
-        if next != 0 { return false; }
-    }
-    true
-}
-
-fn min_non_zero(contents: &str) -> usize {
+fn min_non_zero(trimmed: &str) -> usize {
     let mut min = 6;
-    for byt in contents.trim().bytes() {
+    for byt in trimmed.bytes() {
         let next = COLOR_LUT[byt as usize];
         assert_ne!(next, INVALID, "Unexpected byte: {:?}", byt as char);
         if next == 1 { return 1; }
         if next > 0 && next < min { min = next; }
     }
-    min as usize
+    usize::from(min)
 }
 
 #[cfg(test)]
