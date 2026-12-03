@@ -44,8 +44,7 @@ fn min_non_zero(trimmed: &str) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{fs, path::Path};
-    use crate::aoc2026::DIR_PATH;
+    use crate::aoc2026::read_file_content;
 
     #[test]
     fn test_calculate_distance() {
@@ -56,8 +55,7 @@ mod tests {
 
     #[test]
     fn test_calculate_distance_print() {
-        let file_path = Path::new(DIR_PATH).join("day2_input2.txt");
-        let contents = fs::read_to_string(file_path).expect("Failed to open input file");
+        let contents = read_file_content("day2_input2.txt");
         println!("Total distance: {}", calculate_distance(&contents));
     }
 
@@ -70,8 +68,7 @@ mod tests {
 
     #[test]
     fn test_optimise_max_distance_print() {
-        let file_path = Path::new(DIR_PATH).join("day2_input2.txt");
-        let contents = fs::read_to_string(file_path).expect("Failed to open input file");
+        let contents = read_file_content("day2_input2.txt");
         println!("Optimised max distance: {}", optimise_max_distance(&contents));
     }
 }

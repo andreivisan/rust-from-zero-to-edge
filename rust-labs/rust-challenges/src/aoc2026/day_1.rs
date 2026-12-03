@@ -1,13 +1,9 @@
-use std::{
-    collections::HashMap,
-    fs,
-    path::Path,
-};
+use std::collections::HashMap;
 
-use crate::aoc2026::DIR_PATH;
+use crate::aoc2026::read_file_content;
 
 fn sorted_id_counts(file_path: &str) -> Vec<(u64, usize)> {
-    let contents = fs::read_to_string(Path::new(DIR_PATH).join(file_path)).expect("Failed to read input file");
+    let contents = read_file_content(file_path);
     let mut counts = HashMap::new();
     for line in contents.split_whitespace() {
         let id: u64 = line.parse().expect("valid u64");
