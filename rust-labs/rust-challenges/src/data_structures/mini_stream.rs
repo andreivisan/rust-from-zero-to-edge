@@ -2,7 +2,8 @@ use std::{
     collections::VecDeque,
     future::Future,
     pin::Pin,
-    sync::{Arc, Mutex}, task::{Context, Poll, Waker},
+    sync::{Arc, Mutex},
+    task::{Context, Poll, Waker},
 };
 
 struct Shared<T> {
@@ -52,7 +53,9 @@ impl<'a, T> Future for Next<'a, T> {
     fn poll(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         let mut next = self.stream.shared.lock().expect("stream mutex poisoned");
         match next.queue.pop_front() {
-            Some(value) => { return Poll::Ready(Some(value)); },
+            Some(value) => {
+                return Poll::Ready(Some(value));
+            }
             None => {
                 if next.closed {
                     return Poll::Ready(None);

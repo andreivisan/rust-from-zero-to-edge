@@ -25,7 +25,9 @@ pub fn calculate_distance(contents: &str) -> usize {
 
 pub fn optimise_max_distance(contents: &str) -> usize {
     let trimmed = contents.trim();
-    if trimmed.is_empty() { return 0; }
+    if trimmed.is_empty() {
+        return 0;
+    }
     let last_index = min_non_zero(trimmed);
     (trimmed.len() - 1) * 6 + last_index
 }
@@ -35,8 +37,12 @@ fn min_non_zero(trimmed: &str) -> usize {
     for byt in trimmed.bytes() {
         let next = COLOR_LUT[byt as usize];
         assert_ne!(next, INVALID, "Unexpected byte: {:?}", byt as char);
-        if next == 1 { return 1; }
-        if next > 0 && next < min { min = next; }
+        if next == 1 {
+            return 1;
+        }
+        if next > 0 && next < min {
+            min = next;
+        }
     }
     usize::from(min)
 }
@@ -69,6 +75,9 @@ mod tests {
     #[test]
     fn test_optimise_max_distance_print() {
         let contents = read_file_content("day2_input2.txt");
-        println!("Optimised max distance: {}", optimise_max_distance(&contents));
+        println!(
+            "Optimised max distance: {}",
+            optimise_max_distance(&contents)
+        );
     }
 }
